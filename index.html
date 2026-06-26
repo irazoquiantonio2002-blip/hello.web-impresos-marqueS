@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impresos MarqueS | Libretas, Libros, Revistas, Catálogos en CDMX</title>
+  <meta name="description" content="Impresos MarqueS — Impresión profesional en CDMX. Libretas, libros, revistas, cajas, catálogos, encuadernación y más. Calidad que se ve, impresión que perdura." />
+  <meta name="keywords" content="impresos, imprenta, impresión digital, libretas, libros, revistas, cajas, catálogos, encuadernación, empastados, CDMX, México" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Impresos MarqueS | Calidad que se ve, impresión que perdura" />
+  <meta property="og:description" content="Libretas, libros, revistas, catálogos y más. Impresión profesional en México. ¡Imprimimos tus ideas, las hacemos realidad!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy:   '#1B2A6B',
+              navyd:  '#111D4E',
+              yellow: '#F5C500',
+              red:    '#D42B2B',
+              cyan:   '#00AEEF',
+              magenta:'#EC008C',
+              dark:   '#0A1035',
+              light:  '#F4F6FB',
+            }
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'Syne', 'sans-serif'],
+            heading: ['Syne', 'sans-serif'],
+            body:    ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body bg-white text-gray-900 overflow-x-hidden">
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Back to top -->
+  <button id="back-top" aria-label="Volver arriba">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- ============================================================
+       LOADER PREMIUM
+  ============================================================ -->
+  <div id="site-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <img src="logo.png" alt="Impresos MarqueS" class="loader-logo-img"
+             onerror="this.style.display='none'; document.getElementById('loader-fb').style.display='block';" />
+        <div id="loader-fb" style="display:none;">
+          <div class="loader-logo-fb">iM</div>
+        </div>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-track">
+          <div id="loader-bar" class="loader-bar-fill"></div>
+        </div>
+        <p class="loader-text">Cargando experiencia...</p>
+      </div>
+      <div class="loader-ring">
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="35" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+          <circle id="loader-arc" cx="40" cy="40" r="35" stroke="#F5C500" stroke-width="4"
+                  stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220"
+                  transform="rotate(-90 40 40)"/>
+        </svg>
+      </div>
+
+      <!-- CMYK orbiting dots — identidad de impresión -->
+      <div class="loader-cmyk-ring" aria-hidden="true">
+        <span class="loader-dot ld-c"></span>
+        <span class="loader-dot ld-m"></span>
+        <span class="loader-dot ld-y"></span>
+        <span class="loader-dot ld-k"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16 md:h-20">
+
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center gap-3">
+          <img src="logo.png" alt="Impresos MarqueS" class="h-10 w-auto"
+               onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='flex';" />
+          <div id="logo-fb" style="display:none;" class="items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-brand-yellow flex items-center justify-center">
+              <span class="text-brand-navy font-black text-sm">iM</span>
+            </div>
+          </div>
+          <span class="font-heading font-bold text-white text-lg leading-none hidden sm:block">
+            Impresos <span class="text-brand-yellow">MarqueS</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="hidden md:flex items-center gap-7">
+          <li><a href="#productos" class="nav-link">Productos</a></li>
+          <li><a href="#beneficios" class="nav-link">Nosotros</a></li>
+          <li><a href="#proceso" class="nav-link">Proceso</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+
+        <!-- CTA desktop -->
+        <a href="https://wa.me/5215587049962?text=Hola%2C%20quiero%20cotizar%20un%20pedido" target="_blank"
+           class="hidden md:flex items-center gap-2 bg-brand-yellow text-brand-navy font-bold text-sm px-5 py-2.5 rounded-full nav-cta">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          Cotizar ahora
+        </a>
+
+        <!-- Mobile button -->
+        <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden pb-4 border-t border-white/10 pt-3">
+        <ul class="flex flex-col gap-1">
+          <li><a href="#productos"  class="mobile-link">Productos</a></li>
+          <li><a href="#beneficios" class="mobile-link">Nosotros</a></li>
+          <li><a href="#proceso"    class="mobile-link">Proceso</a></li>
+          <li><a href="#contacto"   class="mobile-link">Contacto</a></li>
+          <li class="mt-3">
+            <a href="https://wa.me/5215587049962" target="_blank"
+               class="flex items-center justify-center gap-2 bg-brand-yellow text-brand-navy font-bold text-sm px-5 py-3 rounded-full">
+              Cotizar por WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO — Fondo de agua profesional
+       Imagen: agua con tinta azul / ink in water
+       Texto: centrado (imagen simétrica)
+  ============================================================ -->
+  <section id="inicio" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- Water background image -->
+    <div class="hero-water-bg"></div>
+
+    <!-- Dark overlay with navy gradient -->
+    <div class="hero-overlay"></div>
+
+    <!-- Ink splash SVG decorative layer -->
+    <div class="hero-ink-layer" aria-hidden="true">
+      <svg class="ink-svg ink-svg-tl" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M150 20 Q200 80 180 150 Q160 220 100 240 Q40 260 20 200 Q0 140 40 80 Q80 20 150 20Z" fill="rgba(245,197,0,0.08)"/>
+      </svg>
+      <svg class="ink-svg ink-svg-br" viewBox="0 0 250 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M130 10 Q190 60 170 130 Q150 200 90 220 Q30 240 10 180 Q-10 120 30 60 Q70 0 130 10Z" fill="rgba(212,43,43,0.1)"/>
+      </svg>
+    </div>
+
+    <!-- Grid overlay -->
+    <div class="hero-grid"></div>
+
+    <!-- Parallax orbs — driven by MouseParallax in main.js -->
+    <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-c" aria-hidden="true"></div>
+
+    <!-- Noise texture for premium depth -->
+    <div class="hero-noise" aria-hidden="true"></div>
+
+    <!-- Canvas particles -->
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- HERO CONTENT — centered -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-24 pb-20">
+
+      <!-- Top badge -->
+      <div id="h-badge" class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Impresión Profesional · CDMX · México</span>
+      </div>
+
+      <!-- Main title -->
+      <h1 id="h-title" class="hero-title">
+        Calidad que se ve,<br/>
+        <span class="hero-title-accent">Impresión</span> que perdura
+      </h1>
+
+      <!-- Subtitle -->
+      <p id="h-sub" class="hero-sub">
+        Imprimimos tus ideas y las hacemos realidad. Libretas, libros, revistas, catálogos,<br class="hidden sm:block"/> cajas, bolsas y mucho más — con calidad premium y entrega puntual.
+      </p>
+
+      <!-- CTAs -->
+      <div id="h-ctas" class="hero-ctas">
+        <a href="https://wa.me/5215587049962?text=Hola%2C%20quiero%20cotizar%20un%20pedido%20de%20impresos" target="_blank"
+           class="hero-btn-primary">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          Cotizar por WhatsApp
+        </a>
+        <a href="#productos" class="hero-btn-secondary">
+          Ver productos
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Trust row -->
+      <div id="h-trust" class="hero-trust-row">
+        <div class="h-trust-item">
+          <svg class="w-4 h-4 text-brand-yellow" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 1.555a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-1.555a1 1 0 00-1.176 0l-2.8 1.555c-.785.57-1.84-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          Profesionalismo
+        </div>
+        <span class="h-trust-sep"></span>
+        <div class="h-trust-item">
+          <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          Calidad garantizada
+        </div>
+        <span class="h-trust-sep"></span>
+        <div class="h-trust-item">
+          <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Puntualidad
+        </div>
+        <span class="h-trust-sep"></span>
+        <div class="h-trust-item">
+          <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Precio justo
+        </div>
+      </div>
+
+      <!-- Floating stat cards -->
+      <div id="fc-1" class="f-stat f-stat-l">
+        <div class="f-stat-icon" style="background:rgba(245,197,0,0.2);color:#F5C500;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="f-stat-n">+1,000</p>
+          <p class="f-stat-l-text">Clientes atendidos</p>
+        </div>
+      </div>
+
+      <div id="fc-2" class="f-stat f-stat-r">
+        <div class="f-stat-icon" style="background:rgba(212,43,43,0.2);color:#D42B2B;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <p class="f-stat-n">24 – 48 hs</p>
+          <p class="f-stat-l-text">Entrega express</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom wave -->
+    <div class="hero-wave-bottom">
+      <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,45 C480,90 960,0 1440,45 L1440,90 L0,90 Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRODUCTOS
+  ============================================================ -->
+  <section id="productos" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal-up">
+        <span class="sec-tag">Lo que imprimimos</span>
+        <h2 class="sec-title">Nuestro <span class="text-brand-red">catálogo</span> completo</h2>
+        <p class="sec-sub">Elaboramos todo tipo de impresos con la más alta calidad. Si lo imaginás, lo imprimimos.</p>
+      </div>
+
+      <!-- Products showcase banner -->
+      <div class="prod-showcase reveal-up">
+        <img
+          src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+          alt="Catálogo completo de impresos profesionales – libretas, libros, revistas y catálogos en CDMX"
+          class="prod-showcase-img"
+          loading="lazy"
+        />
+        <div class="prod-showcase-overlay">
+          <div>
+            <p class="prod-show-eyebrow">Nuestro portafolio completo</p>
+            <h3 class="prod-show-heading">Todo tipo de impresos,<br/>a tu medida</h3>
+          </div>
+          <a href="https://wa.me/5215587049962?text=Hola%2C%20quiero%20consultar%20el%20cat%C3%A1logo%20de%20productos" target="_blank" class="prod-show-cta">
+            Solicitar catálogo
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+        <!-- Libretas -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(27,42,107,0.08);--pi-c:#1B2A6B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </div>
+          <h3 class="prod-title">Libretas</h3>
+          <p class="prod-desc">Pasta dura, pasta blanda y con wairo. Personalizadas con tu diseño.</p>
+          <span class="prod-tag">Más vendido</span>
+        </div>
+
+        <!-- Libros -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(245,197,0,0.12);--pi-c:#b8960a;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="prod-title">Libros</h3>
+          <p class="prod-desc">Impresión de libros a todo color o en blanco y negro, con diferentes encuadernados.</p>
+        </div>
+
+        <!-- Revistas -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(212,43,43,0.1);--pi-c:#D42B2B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          </div>
+          <h3 class="prod-title">Revistas</h3>
+          <p class="prod-desc">Revistas corporativas, académicas o comerciales con acabados premium.</p>
+          <span class="prod-tag prod-tag-red">Alta demanda</span>
+        </div>
+
+        <!-- Catálogos -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(0,174,239,0.1);--pi-c:#00AEEF;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          </div>
+          <h3 class="prod-title">Catálogos</h3>
+          <p class="prod-desc">Catálogos de productos y servicios con diseño profesional para tu empresa.</p>
+        </div>
+
+        <!-- Cajas -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(27,42,107,0.08);--pi-c:#1B2A6B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <h3 class="prod-title">Cajas</h3>
+          <p class="prod-desc">Cajas personalizadas para packaging, regalos y presentación de productos.</p>
+        </div>
+
+        <!-- Bolsas -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(245,197,0,0.12);--pi-c:#b8960a;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </div>
+          <h3 class="prod-title">Bolsas</h3>
+          <p class="prod-desc">Bolsas con impresión para tiendas, boutiques, farmacias y más negocios.</p>
+        </div>
+
+        <!-- Dípticos y Trípticos -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(212,43,43,0.1);--pi-c:#D42B2B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+          </div>
+          <h3 class="prod-title">Dípticos y Trípticos</h3>
+          <p class="prod-desc">Folletos plegados ideales para presentar servicios, menús o información.</p>
+        </div>
+
+        <!-- Libros en Digital -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(0,174,239,0.1);--pi-c:#00AEEF;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="prod-title">Libros en Digital</h3>
+          <p class="prod-desc">Conversión y publicación de tus libros en formato digital (PDF interactivo / ePub).</p>
+          <span class="prod-tag prod-tag-blue">Nuevo</span>
+        </div>
+
+        <!-- Encuadernación -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(27,42,107,0.08);--pi-c:#1B2A6B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="prod-title">Encuadernación</h3>
+          <p class="prod-desc">Encuadernado tradicional, de lujo y empastados con acabados de alta calidad.</p>
+        </div>
+
+        <!-- Folders -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(245,197,0,0.12);--pi-c:#b8960a;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          </div>
+          <h3 class="prod-title">Folders</h3>
+          <p class="prod-desc">Folders corporativos con tu logotipo, perfectos para presentaciones empresariales.</p>
+        </div>
+
+        <!-- Folletos -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(212,43,43,0.1);--pi-c:#D42B2B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="prod-title">Folletos</h3>
+          <p class="prod-desc">Folletos publicitarios a todo color para promocionar tu negocio efectivamente.</p>
+        </div>
+
+        <!-- Promocionales -->
+        <div class="prod-card reveal-up">
+          <div class="prod-icon" style="--pi-bg:rgba(0,174,239,0.1);--pi-c:#00AEEF;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+          </div>
+          <h3 class="prod-title">Promocionales</h3>
+          <p class="prod-desc">Artículos promocionales impresos con tu marca para eventos y obsequios corporativos.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 reveal-up">
+        <a href="https://wa.me/5215587049962?text=Hola%2C%20quiero%20consultar%20sobre%20sus%20productos" target="_blank"
+           class="inline-flex items-center gap-2 bg-brand-navy text-white font-semibold px-8 py-4 rounded-2xl hover:bg-brand-navyd transition-all duration-200 hover:-translate-y-0.5 shadow-xl">
+          Consultar por un producto específico
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BENEFICIOS
+  ============================================================ -->
+  <section id="beneficios" class="py-24 bg-brand-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal-up">
+        <span class="sec-tag">¿Por qué elegirnos?</span>
+        <h2 class="sec-title">Lo que nos hace <span class="text-brand-yellow">diferentes</span></h2>
+        <p class="sec-sub">En Impresos MarqueS cada pedido se trata con el cuidado y la dedicación que tu marca merece.</p>
+      </div>
+
+      <div class="ben-split">
+
+        <!-- Left: image column -->
+        <div class="ben-img-wrap reveal-up">
+          <div class="ben-img-card">
+            <img
+              src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+              alt="Papelería e impresos de alta calidad – libretas, cuadernos y materiales profesionales"
+              class="ben-img"
+              loading="lazy"
+            />
+            <div class="ben-img-overlay">
+              <div class="ben-stats-row">
+                <div class="ben-stat-box">
+                  <span class="ben-stat-n">+1,000</span>
+                  <span class="ben-stat-l">Clientes atendidos</span>
+                </div>
+                <div class="ben-stat-box">
+                  <span class="ben-stat-n">+10 años</span>
+                  <span class="ben-stat-l">De experiencia</span>
+                </div>
+              </div>
+              <p class="ben-img-quote">"Calidad que se ve, impresión que perdura"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: benefits cards grid -->
+        <div class="ben-cards-grid">
+
+          <div class="ben-card reveal-up">
+            <div class="ben-num">01</div>
+            <div class="ben-icon" style="--bn-bg:rgba(27,42,107,0.1);--bn-c:#1B2A6B;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <h3 class="ben-title">Calidad comprobada</h3>
+            <p class="ben-desc">Usamos equipos de impresión offset y digital de última generación con tintas de alta duración para resultados impecables.</p>
+          </div>
+
+          <div class="ben-card reveal-up">
+            <div class="ben-num">02</div>
+            <div class="ben-icon" style="--bn-bg:rgba(245,197,0,0.12);--bn-c:#b8960a;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="ben-title">Entrega puntual</h3>
+            <p class="ben-desc">Respetamos los tiempos acordados. Contamos con servicio express de 24 a 48 horas para pedidos urgentes en CDMX.</p>
+          </div>
+
+          <div class="ben-card reveal-up">
+            <div class="ben-num">03</div>
+            <div class="ben-icon" style="--bn-bg:rgba(212,43,43,0.1);--bn-c:#D42B2B;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+            </div>
+            <h3 class="ben-title">Asesoría personalizada</h3>
+            <p class="ben-desc">Te orientamos en la elección del material, gramaje, acabado y tamaño ideal para que tu pedido luzca perfecto.</p>
+          </div>
+
+          <div class="ben-card reveal-up">
+            <div class="ben-num">04</div>
+            <div class="ben-icon" style="--bn-bg:rgba(0,174,239,0.1);--bn-c:#00AEEF;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="ben-title">Precio justo</h3>
+            <p class="ben-desc">Cotización gratuita y sin compromiso. La mejor relación calidad-precio del mercado, sin sacrificar el resultado final.</p>
+          </div>
+
+          <div class="ben-card reveal-up">
+            <div class="ben-num">05</div>
+            <div class="ben-icon" style="--bn-bg:rgba(27,42,107,0.1);--bn-c:#1B2A6B;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3 class="ben-title">Amplia variedad</h3>
+            <p class="ben-desc">Más de 15 líneas de productos. Desde una simple libreta hasta encuadernados de lujo. Si lo imaginás, lo imprimimos.</p>
+          </div>
+
+          <div class="ben-card reveal-up">
+            <div class="ben-num">06</div>
+            <div class="ben-icon" style="--bn-bg:rgba(212,43,43,0.1);--bn-c:#D42B2B;">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3 class="ben-title">Compromiso total</h3>
+            <p class="ben-desc">Cada pedido se revisa antes de entregarse. Si algo no está perfecto, lo corregimos. Tu satisfacción es nuestra garantía.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LOGÍSTICA
+  ============================================================ -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="reveal-up">
+          <span class="sec-tag">Operación</span>
+          <h2 class="sec-title mb-8">Información de <span class="text-brand-navy">servicio</span></h2>
+          <div class="space-y-5">
+
+            <div class="info-row">
+              <div class="info-icon-box" style="background:rgba(27,42,107,0.08);color:#1B2A6B;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Cobertura</h4>
+                <p class="text-gray-500 text-sm mt-0.5">CDMX y área metropolitana. Envíos a toda la República Mexicana.</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon-box" style="background:rgba(245,197,0,0.1);color:#b8960a;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Horarios de atención</h4>
+                <p class="text-gray-500 text-sm mt-0.5">Lunes a viernes 9:00 – 18:00 · Sábados 9:00 – 14:00</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon-box" style="background:rgba(212,43,43,0.08);color:#D42B2B;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Formatos de archivo</h4>
+                <p class="text-gray-500 text-sm mt-0.5">PDF (preferido), AI, PSD, CDR. Resolución mínima 300 DPI.</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon-box" style="background:rgba(0,174,239,0.08);color:#00AEEF;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Formas de pago</h4>
+                <p class="text-gray-500 text-sm mt-0.5">Efectivo, transferencia y depósito. 50% al confirmar el pedido.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup panel -->
+        <div class="reveal-up">
+          <div class="status-panel">
+            <div class="sp-header">
+              <span class="text-white font-semibold text-sm">Seguimiento de pedido</span>
+              <span class="sp-online">● En producción</span>
+            </div>
+            <div class="sp-body">
+              <div class="sp-step sp-done">
+                <div class="sp-dot done-dot"></div>
+                <div class="flex-1">
+                  <p class="sp-step-name">Cotización aprobada</p>
+                  <p class="sp-step-time">Arte verificado y aprobado</p>
+                </div>
+                <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              </div>
+              <div class="sp-step sp-active">
+                <div class="sp-dot active-dot"></div>
+                <div class="flex-1">
+                  <p class="sp-step-name">En impresión</p>
+                  <p class="sp-step-time">Tiempo estimado: 24 – 48 hs</p>
+                </div>
+                <span class="sp-badge">En curso</span>
+              </div>
+              <div class="sp-step sp-pending">
+                <div class="sp-dot pending-dot"></div>
+                <div class="flex-1">
+                  <p class="sp-step-name opacity-40">Control de calidad</p>
+                  <p class="sp-step-time">Revisión antes de entrega</p>
+                </div>
+              </div>
+              <div class="sp-step sp-pending">
+                <div class="sp-dot pending-dot"></div>
+                <div class="flex-1">
+                  <p class="sp-step-name opacity-40">Encuadernado / Acabado</p>
+                  <p class="sp-step-time">Según especificaciones</p>
+                </div>
+              </div>
+              <div class="sp-step sp-pending">
+                <div class="sp-dot pending-dot"></div>
+                <div class="flex-1">
+                  <p class="sp-step-name opacity-40">Listo para entrega</p>
+                  <p class="sp-step-time">Recoger o envío a domicilio</p>
+                </div>
+              </div>
+            </div>
+            <div class="sp-footer">
+              <svg class="w-4 h-4 text-brand-yellow" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+              <span class="text-white/60 text-xs">Consultas: <strong class="text-white">55 8704-9962</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESO
+  ============================================================ -->
+  <section id="proceso" class="py-24 bg-brand-navy">
+    <div class="proceso-bg-img" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal-up">
+        <span class="sec-tag-light">Así de sencillo</span>
+        <h2 class="sec-title text-white">Tu pedido en <span class="text-brand-yellow">4 pasos</span></h2>
+        <p class="sec-sub text-white/55">Proceso simple, claro y sin complicaciones. Del primer contacto a la entrega final.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="proc-card reveal-up">
+          <div class="proc-num">01</div>
+          <div class="proc-icon" style="--pc-bg:rgba(245,197,0,0.15);--pc-c:#F5C500;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <h3 class="proc-title">Contacto</h3>
+          <p class="proc-desc">Escríbenos por WhatsApp o llena el formulario. Cuéntanos qué necesitas y en qué cantidad.</p>
+        </div>
+
+        <div class="proc-card reveal-up">
+          <div class="proc-num" style="color:#D42B2B;">02</div>
+          <div class="proc-icon" style="--pc-bg:rgba(212,43,43,0.15);--pc-c:#D42B2B;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="proc-title">Cotización</h3>
+          <p class="proc-desc">Recibes tu presupuesto detallado en menos de 1 hora con materiales, acabados y tiempos de entrega.</p>
+        </div>
+
+        <div class="proc-card reveal-up">
+          <div class="proc-num" style="color:#00AEEF;">03</div>
+          <div class="proc-icon" style="--pc-bg:rgba(0,174,239,0.15);--pc-c:#00AEEF;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          </div>
+          <h3 class="proc-title">Envío de arte</h3>
+          <p class="proc-desc">Nos mandas el archivo de diseño o lo desarrollamos. Verificamos calidad antes de imprimir.</p>
+        </div>
+
+        <div class="proc-card reveal-up">
+          <div class="proc-num" style="color:#F5C500;">04</div>
+          <div class="proc-icon" style="--pc-bg:rgba(245,197,0,0.15);--pc-c:#F5C500;">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          </div>
+          <h3 class="proc-title">Entrega</h3>
+          <p class="proc-desc">Tu pedido con control de calidad listo. Lo recoges en nuestra sede o lo enviamos a donde estés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BANNER CTA
+  ============================================================ -->
+  <section class="py-28 cta-banner relative overflow-hidden">
+    <div class="cta-bg"></div>
+    <div class="cta-orb-a"></div>
+    <div class="cta-orb-b"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center reveal-up">
+      <p class="text-brand-yellow font-bold text-sm uppercase tracking-widest mb-4">Más de 10 años imprimiendo en México</p>
+      <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-tight">
+        Imprimimos tus ideas,<br/>
+        <span class="text-brand-yellow">¡las hacemos realidad!</span>
+      </h2>
+      <p class="text-white/65 text-xl mb-10 max-w-2xl mx-auto">
+        Cada pieza que sale de Impresos MarqueS lleva el respaldo de años de oficio, equipos de alta tecnología y un equipo 100% comprometido con tu satisfacción.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://wa.me/5215587049962?text=Hola%2C%20quiero%20cotizar%20un%20pedido" target="_blank"
+           class="inline-flex items-center justify-center gap-3 bg-brand-yellow text-brand-navy font-bold text-base px-8 py-4 rounded-2xl shadow-xl hover:bg-yellow-400 transition-all duration-200 hover:-translate-y-1">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          Solicitar cotización gratis
+        </a>
+        <a href="tel:5587049962"
+           class="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-semibold text-base px-8 py-4 rounded-2xl hover:bg-white/10 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          Llamar ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACTO
+  ============================================================ -->
+  <section id="contacto" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal-up">
+        <span class="sec-tag">Estamos para servirte</span>
+        <h2 class="sec-title">Contacto y <span class="text-brand-red">ubicación</span></h2>
+        <p class="sec-sub">¿Tienes un proyecto en mente? Contáctanos y te respondemos en menos de una hora.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+
+        <!-- Form -->
+        <div class="reveal-up">
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div>
+              <label class="form-lbl">Nombre completo *</label>
+              <input type="text" name="nombre" class="form-inp" placeholder="Ej: Juan García" required />
+            </div>
+            <div>
+              <label class="form-lbl">Empresa (opcional)</label>
+              <input type="text" name="empresa" class="form-inp" placeholder="Nombre de tu empresa u organización" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="form-lbl">Teléfono *</label>
+                <input type="tel" name="telefono" class="form-inp" placeholder="55 0000-0000" required />
+              </div>
+              <div>
+                <label class="form-lbl">Email</label>
+                <input type="email" name="email" class="form-inp" placeholder="tu@correo.com" />
+              </div>
+            </div>
+            <div>
+              <label class="form-lbl">¿Qué necesitas imprimir? *</label>
+              <textarea name="mensaje" class="form-inp form-ta" rows="4"
+                        placeholder="Cuéntanos el producto, cantidad, tamaño, tipo de acabado..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+              Enviar por WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <!-- Map + contact -->
+        <div class="reveal-up space-y-5">
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d240882.86580882736!2d-99.30931979335938!3d19.39069090000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce0026db097507%3A0x54061076265ee841!2sCiudad%20de%20M%C3%A9xico%2C%20CDMX%2C%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v1700000000000"
+              width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Ubicación Impresos MarqueS CDMX">
+            </iframe>
+          </div>
+
+          <div class="contact-box">
+            <div class="c-row">
+              <div class="c-icon" style="background:rgba(27,42,107,0.08);color:#1B2A6B;">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="c-lbl">WhatsApp</p>
+                <a href="https://wa.me/5215587049962" target="_blank" class="c-val hover:text-brand-navy">55 8704-9962</a>
+              </div>
+            </div>
+            <div class="c-row">
+              <div class="c-icon" style="background:rgba(212,43,43,0.08);color:#D42B2B;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <p class="c-lbl">Teléfono adicional</p>
+                <a href="tel:5510702603" class="c-val hover:text-brand-red">55 1070-2603</a>
+              </div>
+            </div>
+            <div class="c-row">
+              <div class="c-icon" style="background:rgba(245,197,0,0.1);color:#b8960a;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="c-lbl">Correo electrónico</p>
+                <a href="mailto:monica.impresos@hotmail.com" class="c-val hover:text-brand-navy">monica.impresos@hotmail.com</a>
+              </div>
+            </div>
+            <div class="c-row">
+              <div class="c-icon" style="background:rgba(24,119,242,0.10);color:#1877F2;">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+              </div>
+              <div>
+                <p class="c-lbl">Facebook</p>
+                <a href="https://web.facebook.com/p/Impresos-MarqueS-100063749190128/" target="_blank" rel="noopener noreferrer" class="c-val hover:text-blue-600">Impresos MarqueS</a>
+              </div>
+            </div>
+            <div class="c-row">
+              <div class="c-icon" style="background:rgba(0,174,239,0.08);color:#00AEEF;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="c-lbl">Horarios</p>
+                <p class="c-val">Lun–Vie 9–18 hs · Sáb 9–14 hs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="bg-brand-dark text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="logo.png" alt="Impresos MarqueS" class="h-10 w-auto" onerror="this.style.display='none'" />
+            <span class="font-heading font-bold text-xl">Impresos <span class="text-brand-yellow">MarqueS</span></span>
+          </div>
+          <p class="text-white/45 text-sm leading-relaxed max-w-xs mb-6">
+            Calidad que se ve, impresión que perdura. Más de 10 años imprimiendo las ideas de negocios, autores y emprendedores en México.
+          </p>
+          <!-- CMYK brand dots -->
+          <div class="flex gap-2 items-center">
+            <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+            <span class="w-3 h-3 rounded-full bg-pink-500"></span>
+            <span class="w-3 h-3 rounded-full bg-brand-yellow"></span>
+            <span class="w-3 h-3 rounded-full bg-gray-800 border border-white/20"></span>
+            <span class="text-white/30 text-xs ml-1">CMYK · Impresión profesional</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-hd">Productos</h4>
+          <ul class="footer-links">
+            <li><a href="#productos">Libretas y pastas duras</a></li>
+            <li><a href="#productos">Libros y revistas</a></li>
+            <li><a href="#productos">Catálogos</a></li>
+            <li><a href="#productos">Cajas y bolsas</a></li>
+            <li><a href="#productos">Encuadernación</a></li>
+            <li><a href="#productos">Libros en digital</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-hd">Contacto</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/5215587049962" target="_blank">WhatsApp: 55 8704-9962</a></li>
+            <li><a href="tel:5510702603">Tel: 55 1070-2603</a></li>
+            <li><a href="mailto:monica.impresos@hotmail.com">monica.impresos@hotmail.com</a></li>
+            <li><a href="https://web.facebook.com/p/Impresos-MarqueS-100063749190128/" target="_blank" rel="noopener noreferrer">Facebook: Impresos MarqueS</a></li>
+            <li><span class="text-white/35">CDMX, México</span></li>
+            <li><span class="text-white/35">Lun–Vie 9–18 · Sáb 9–14</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-white/25 text-xs">© 2024 Impresos MarqueS. Todos los derechos reservados.</p>
+        <!-- Redes sociales -->
+        <div class="flex items-center gap-3">
+          <a href="https://web.facebook.com/p/Impresos-MarqueS-100063749190128/" target="_blank" rel="noopener noreferrer"
+             aria-label="Facebook de Impresos MarqueS"
+             class="w-8 h-8 rounded-full bg-white/8 hover:bg-[#1877F2] flex items-center justify-center transition-colors duration-200">
+            <svg class="w-4 h-4 text-white/50 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+          </a>
+          <a href="https://wa.me/5215587049962" target="_blank" rel="noopener noreferrer"
+             aria-label="WhatsApp de Impresos MarqueS"
+             class="w-8 h-8 rounded-full bg-white/8 hover:bg-[#25D366] flex items-center justify-center transition-colors duration-200">
+            <svg class="w-4 h-4 text-white/50 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+        <p class="text-white/25 text-xs">Calidad · Precio · Rapidez</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       WHATSAPP FLOTANTE
+  ============================================================ -->
+  <a id="wa-float" href="https://wa.me/5215587049962?text=Hola%2C%20quiero%20cotizar%20un%20pedido" target="_blank"
+     class="wa-float" aria-label="Contactar por WhatsApp">
+    <span class="wa-ring r1"></span>
+    <span class="wa-ring r2"></span>
+    <svg class="w-7 h-7 text-white relative z-10" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.526 5.847L.057 23.882l6.187-1.453A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.368l-.36-.213-3.722.874.922-3.606-.234-.371A9.818 9.818 0 112 12c0-5.42 4.398-9.818 9.818-9.818h.182C17.602 2.182 22 6.58 22 12s-4.398 9.818-9.818 9.818z" fill-rule="evenodd" clip-rule="evenodd"/>
+    </svg>
+    <span class="wa-tip">¡Cotiza gratis!</span>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>
